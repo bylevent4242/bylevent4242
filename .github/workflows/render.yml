@@ -17,11 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 2
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -32,7 +32,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Ses önbelleği (aynı replik iki kez ücretlendirilmesin)
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: cache/tts
           key: tts-${{ github.run_id }}
@@ -44,7 +44,11 @@ jobs:
           if [ -n "${{ github.event.inputs.episode }}" ]; then
             list="${{ github.event.inputs.episode }}"
           elif [ "${{ github.event_name }}" = "push" ]; then
-            list=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'episodes/*.yaml' | tr '\n' ' ')
+            if git rev-parse -q --verify HEAD~1 >/dev/null; then
+              list=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'episodes/*.yaml' | tr '\n' ' ')
+            else
+              list=$(ls episodes/*.yaml | tr '\n' ' ')
+            fi
           else
             list=$(ls episodes/*.yaml | tr '\n' ' ')
           fi
@@ -78,7 +82,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python studio/upload_youtube.py out/*.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: steps.pick.outputs.list != ''
         with:
           name: videolar
