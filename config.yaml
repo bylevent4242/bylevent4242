@@ -8,15 +8,34 @@ video:
   line_gap: 0.28     # replikler arası boşluk (saniye)
   tail: 0.8          # video sonunda bekleme (saniye)
 
+background: assets/backgrounds/salon.jpg
+
+# Karakter görselleri (yeşil fonlu, aynı poz). Kutular kaynak görsel pikselleri: (sol, üst, sağ, alt)
 characters:
   dede:
     name: "Dede"
     caption_color: "#FFD54A"
     voice_id: "BURAYA_DEDE_SES_ID"    # ElevenLabs ses ID
+    images:
+      base: assets/characters/dede_base.jpg            # ağız kapalı
+      talk: assets/characters/dede_talk.jpg            # ağız açık
+      laugh: assets/characters/dede_laugh_eyesclosed.jpg
+    face_box: [150, 250, 650, 770]
+    eye_box: [215, 415, 585, 550]
+    x: 300            # ekrandaki merkez (1080 genişlik)
   nine:
     name: "Nine"
     caption_color: "#FF8FB1"
     voice_id: "BURAYA_NINE_SES_ID"
+    images:
+      base: assets/characters/nine_base.jpg
+      talk: assets/characters/nine_talk.jpg
+      laugh: assets/characters/nine_laugh_eyesclosed.jpg
+    face_box: [180, 270, 600, 730]
+    eye_box: [195, 405, 595, 535]
+    x: 790
+
+character_scale: 0.9
 
 elevenlabs:
   model_id: "eleven_multilingual_v2"   # Türkçe destekli

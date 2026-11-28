@@ -14,19 +14,17 @@ from pathlib import Path
 
 import numpy as np
 import yaml
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from characters import BODIES, HEADS, HEAD_W, BODY_W  # noqa: E402
-from scene import foreground, living_room  # noqa: E402
+from puppet import Puppet  # noqa: E402
 from tts import SR, speak  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-LAYOUT = {"dede": 290, "nine": 790}  # karakter merkez x
-BODY_Y = 920
-PIVOT = (HEAD_W // 2, 420)  # kafa sprite'ında boyun noktası
+W, H = 1080, 1920
 
 
+# ------------------------------------------------------------------ yazılar
 def font(size):
     for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
               "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
@@ -61,40 +59,26 @@ def caption_img(name, color, text):
     lines = wrap(no_emoji(text), f_txt, 940, tmp)
     lh = 80
     h = 80 + lh * len(lines) + 30
-    img = Image.new("RGBA", (1080, h), (0, 0, 0, 0))
+    img = Image.new("RGBA", (W, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     nw = d.textlength(name, font=f_name) + 44
-    d.rounded_rectangle(((1080 - nw) / 2, 0, (1080 + nw) / 2, 64), radius=30, fill=color)
-    d.text((540, 32), name, font=f_name, fill="#2B1A10", anchor="mm")
+    d.rounded_rectangle(((W - nw) / 2, 0, (W + nw) / 2, 64), radius=30, fill=color)
+    d.text((W / 2, 32), name, font=f_name, fill="#2B1A10", anchor="mm")
     for i, ln in enumerate(lines):
-        d.text((540, 80 + lh * i + lh / 2), ln, font=f_txt, fill="white", anchor="mm",
+        d.text((W / 2, 80 + lh * i + lh / 2), ln, font=f_txt, fill="white", anchor="mm",
                stroke_width=8, stroke_fill="#111111")
     return img
 
 
 def hook_img(text):
-    img = Image.new("RGBA", (1080, 170), (0, 0, 0, 0))
+    img = Image.new("RGBA", (W, 170), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.text((540, 85), no_emoji(text), font=font(84), fill="#FFE14D", anchor="mm",
+    d.text((W / 2, 85), no_emoji(text), font=font(84), fill="#FFE14D", anchor="mm",
            stroke_width=10, stroke_fill="#111111")
     return img
 
 
-class Head:
-    """Döndürülmüş kafa sprite'larını önbellekler."""
-
-    def __init__(self, who):
-        self.fn, self.cache = HEADS[who], {}
-
-    def get(self, mouth, eyes, mood, angle):
-        a = round(angle * 2) / 2
-        k = (mouth, eyes, mood, a)
-        if k not in self.cache:
-            im = self.fn(mouth, eyes, mood)
-            self.cache[k] = im if a == 0 else im.rotate(a, Image.BICUBIC, center=PIVOT)
-        return self.cache[k]
-
-
+# ------------------------------------------------------------------ ses
 def build_timeline(ep, cfg):
     gap = cfg["video"]["line_gap"]
     t, segs, chunks, real = 0.4, [], [np.zeros(int(SR * 0.4), np.float32)], True
@@ -116,51 +100,81 @@ def mouth_levels(seg, fps):
     hop = SR // fps
     n = max(1, len(a) // hop)
     rms = np.array([np.sqrt(np.mean(a[i * hop:(i + 1) * hop] ** 2) + 1e-9) for i in range(n)])
-    ref = np.percentile(rms, 90) + 1e-6
-    v = rms / ref
-    lv = np.select([v < 0.18, v < 0.45, v < 0.8], [0, 1, 2], 3)
-    # tek karelik titremeyi yumuşat
-    for i in range(1, len(lv) - 1):
+    v = rms / (np.percentile(rms, 90) + 1e-6)
+    lv = np.select([v < 0.2, v < 0.55], [0, 1], 2)
+    for i in range(1, len(lv) - 1):  # tek karelik titremeyi yumuşat
         if lv[i - 1] == lv[i + 1] != lv[i]:
             lv[i] = lv[i - 1]
     return lv
 
 
 def blink_schedule(dur, seed):
-    rnd, t, out = random.Random(seed), rnd_start(seed), []
+    rnd = random.Random(seed)
+    t, out = rnd.uniform(0.5, 2.0), []
     while t < dur:
         out.append(t)
-        t += rnd.uniform(2.0, 4.5)
+        t += rnd.uniform(2.2, 4.8)
     return out
 
 
-def rnd_start(seed):
-    return random.Random(seed * 7).uniform(0.5, 2.0)
+# ------------------------------------------------------------------ sahne
+def load_background(cfg):
+    bg = Image.open(ROOT / cfg["background"]).convert("RGB")
+    s = max(W / bg.width, H / bg.height)
+    bg = bg.resize((math.ceil(bg.width * s), math.ceil(bg.height * s)), Image.LANCZOS)
+    l, t = (bg.width - W) // 2, (bg.height - H) // 2
+    bg = bg.crop((l, t, l + W, t + H)).filter(ImageFilter.GaussianBlur(1.6))
+    return ImageEnhance.Brightness(bg).enhance(0.88).convert("RGBA")
+
+
+def shot_for(i, seg):
+    """Kamera planı: ilk replik geniş, sonra konuşana yakın; her 3. replikte geniş."""
+    if i == 0 or i % 3 == 0:
+        return "wide"
+    return seg["who"]
+
+
+def camera(frame, zoom, cx, cy):
+    cw, ch = W / zoom, H / zoom
+    l = min(max(cx - cw / 2, 0), W - cw)
+    t = min(max(cy - ch / 2, 0), H - ch)
+    if zoom <= 1.0:
+        return frame
+    return frame.resize((W, H), Image.BICUBIC, box=(l, t, l + cw, t + ch))
 
 
 def render(ep_path, out_dir=ROOT / "out"):
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
     ep = yaml.safe_load(Path(ep_path).read_text())
     slug = Path(ep_path).stem
-    W, H, fps = cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"]
+    fps = cfg["video"]["fps"]
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"▶ {slug}: ses hazırlanıyor")
     segs, mix, total, real = build_timeline(ep, cfg)
     if not real:
         print("  ⚠ ElevenLabs anahtarı/ses ID yok → TEST SESİ kullanıldı")
-    for s in segs:
+    for i, s in enumerate(segs):
         s["lv"] = mouth_levels(s, fps)
         c = cfg["characters"][s["who"]]
         s["cap"] = caption_img(c["name"], c["caption_color"], s["text"])
+        s["shot"] = shot_for(i, s)
 
-    bg = living_room(W, H).convert("RGB")
-    fg = foreground(W, H)
-    bodies = {w: BODIES[w]() for w in LAYOUT}
-    heads = {w: Head(w) for w in LAYOUT}
-    blinks = {w: blink_schedule(total, i + 1) for i, w in enumerate(LAYOUT)}
+    print("▶ karakterler hazırlanıyor")
+    scale = cfg.get("character_scale", 0.9)
+    bg = load_background(cfg)
+    pup, pos = {}, {}
+    for who, c in cfg["characters"].items():
+        p = Puppet(who, c, scale, ROOT)
+        pup[who] = p
+        x0 = c["x"] - p.size[0] / 2
+        y0 = H + 30 - p.size[1]
+        pos[who] = (x0, y0)
+    order = list(cfg["characters"])  # sonraki önde
+    face_xy = {w: (pos[w][0] + pup[w].face_center[0], pos[w][1] + pup[w].face_center[1]) for w in order}
+    blinks = {w: blink_schedule(total, i + 3) for i, w in enumerate(order)}
     hook = hook_img(ep["hook"]) if ep.get("hook") else None
-    last_mood = {w: "normal" for w in LAYOUT}
+    mood = {w: "normal" for w in order}
 
     with tempfile.TemporaryDirectory() as td:
         wav = Path(td) / "voice.wav"
@@ -186,46 +200,58 @@ def render(ep_path, out_dir=ROOT / "out"):
 
         n_frames = int(math.ceil(total * fps))
         print(f"▶ {n_frames} kare çiziliyor ({total:.1f} sn)")
+        last = segs[0]
         for fi in range(n_frames):
             t = fi / fps
             cur = next((s for s in segs if s["start"] <= t < s["end"]), None)
             if cur:
-                last_mood[cur["who"]] = cur["mood"]
-            frame = bg.copy().convert("RGBA")
+                last = cur
+                mood[cur["who"]] = cur["mood"]
+            frame = bg.copy()
 
-            for who, cx in LAYOUT.items():
+            for who in order:
                 speaking = cur is not None and cur["who"] == who
-                mood = last_mood[who]
-                mouth = 0
-                angle = 1.2 * math.sin(t * 0.9 + (0 if who == "dede" else 2))
-                pop = 0.0
+                mouth, pop = 0, 0.0
                 if speaking:
                     k = int((t - cur["start"]) * fps)
                     mouth = int(cur["lv"][min(k, len(cur["lv"]) - 1)])
-                    angle += 2.6 * math.sin(t * 6.3) * (0.4 + 0.2 * mouth)
                     dt = t - cur["start"]
-                    pop = 26 * math.exp(-dt * 6) * abs(math.sin(dt * 16))
-                    if mood == "angry":
-                        angle += 1.5 * math.sin(t * 22)
-                elif cur is not None:
-                    angle += 3 if who == "nine" else -3   # konuşana doğru eğil
-                eyes = not any(b <= t < b + 0.12 for b in blinks[who])
-                breathe = 4 * math.sin(t * 2.2 + (1 if who == "nine" else 0))
-                by = BODY_Y + breathe - pop
-                frame.alpha_composite(bodies[who], (int(cx - BODY_W / 2), int(by)))
-                h = heads[who].get(mouth, eyes, mood, angle)
-                frame.alpha_composite(h, (int(cx - PIVOT[0]), int(by + 75 - PIVOT[1] - pop * 0.6)))
+                    pop = 18 * math.exp(-dt * 6) * abs(math.sin(dt * 14))
+                eyes = not any(b <= t < b + 0.13 for b in blinks[who])
+                happy = mood[who] == "happy" and speaking
+                img = pup[who].frame(mouth, eyes, happy)
+                bob = 5 * math.sin(t * 2.1 + (1.3 if who == "nine" else 0))
+                if speaking:
+                    bob += 3 * math.sin(t * 7.5) * (mouth > 0)
+                x, y = pos[who][0], pos[who][1] + bob - pop
+                frame.alpha_composite(pup[who].shadow, (int(x + 16), int(y + 20)))
+                frame.alpha_composite(img, (int(x), int(y)))
 
-            frame.alpha_composite(fg)
+            # kamera
+            seg = last
+            prog = min(1.0, max(0.0, t - seg["start"]) / max(0.1, seg["end"] - seg["start"] + 0.3))
+            if seg["shot"] == "wide":
+                z, cx, cy = 1.0 + 0.035 * prog, W / 2, H * 0.6
+            else:
+                z = 1.55 + 0.08 * prog
+                cx, cy = face_xy[seg["shot"]]
+                cy += 120
+            if cur and cur["mood"] == "surprised":
+                z += 0.12 * math.exp(-(t - cur["start"]) * 5)
+            if cur and cur["mood"] == "angry" and t - cur["start"] < 0.5:
+                cx += 7 * math.sin(t * 70)
+                cy += 5 * math.cos(t * 55)
+            frame = camera(frame, round(z, 4), cx, cy)
 
             if cur:
                 cap, dt = cur["cap"], t - cur["start"]
                 s = min(1.0, 0.85 + dt * 1.5)
                 if s < 1:
                     cap = cap.resize((int(cap.width * s), int(cap.height * s)), Image.BILINEAR)
-                frame.alpha_composite(cap, (int((W - cap.width) / 2), int(440 - cap.height / 2)))
+                cy_cap = 520 if cur["shot"] == "wide" else 1440
+                frame.alpha_composite(cap, (int((W - cap.width) / 2), int(cy_cap - cap.height / 2)))
             if hook and t < 1.8:
-                frame.alpha_composite(hook, (0, 40))
+                frame.alpha_composite(hook, (0, 150))
 
             ff.stdin.write(frame.convert("RGB").tobytes())
         ff.stdin.close()
