@@ -1,0 +1,32 @@
+# Genel ayarlar — tüm bölümler bunu kullanır.
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 20            # düşük = daha kaliteli, daha büyük dosya
+  line_gap: 0.28     # replikler arası boşluk (saniye)
+  tail: 0.8          # video sonunda bekleme (saniye)
+
+characters:
+  dede:
+    name: "Dede"
+    caption_color: "#FFD54A"
+    voice_id: "BURAYA_DEDE_SES_ID"    # ElevenLabs ses ID
+  nine:
+    name: "Nine"
+    caption_color: "#FF8FB1"
+    voice_id: "BURAYA_NINE_SES_ID"
+
+elevenlabs:
+  model_id: "eleven_multilingual_v2"   # Türkçe destekli
+  output_format: "mp3_44100_128"
+  voice_settings:
+    stability: 0.40
+    similarity_boost: 0.75
+    style: 0.55
+    use_speaker_boost: true
+
+music:
+  file: ""          # örn. assets/music/fon.mp3 (telifsiz olmalı)
+  volume: 0.08

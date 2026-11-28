@@ -1,0 +1,85 @@
+name: Bölüm üret
+
+on:
+  push:
+    paths: ["episodes/*.yaml"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Bölüm dosyası (örn. episodes/001-akilli-telefon.yaml) — boşsa hepsi"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Kurulum
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Ses önbelleği (aynı replik iki kez ücretlendirilmesin)
+        uses: actions/cache@v4
+        with:
+          path: cache/tts
+          key: tts-${{ github.run_id }}
+          restore-keys: tts-
+
+      - name: Hangi bölümler?
+        id: pick
+        run: |
+          if [ -n "${{ github.event.inputs.episode }}" ]; then
+            list="${{ github.event.inputs.episode }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            list=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'episodes/*.yaml' | tr '\n' ' ')
+          else
+            list=$(ls episodes/*.yaml | tr '\n' ' ')
+          fi
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+          echo "Bölümler: $list"
+
+      - name: Render
+        if: steps.pick.outputs.list != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python studio/render.py ${{ steps.pick.outputs.list }}
+
+      - name: Videoları GitHub Release olarak yayınla (vidIQ buradan çeker)
+        if: steps.pick.outputs.list != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for meta in out/*.json; do
+            slug=$(basename "$meta" .json)
+            tag="video-$slug-${{ github.run_number }}"
+            gh release create "$tag" "out/$slug.mp4" "$meta" \
+              --title "$slug" --notes "Otomatik üretim (#${{ github.run_number }})"
+            echo "URL: https://github.com/${{ github.repository }}/releases/download/$tag/$slug.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Doğrudan YouTube'a yükle (yalnızca UPLOAD_MODE=api ise)
+        if: steps.pick.outputs.list != '' && vars.UPLOAD_MODE == 'api'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python studio/upload_youtube.py out/*.json
+
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.list != ''
+        with:
+          name: videolar
+          path: out/

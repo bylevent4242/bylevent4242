@@ -1,0 +1,40 @@
+# Bölüm dosyası: sistem bunu okuyup videoyu üretir.
+# who: dede | nine
+# mood: normal | happy | angry | surprised | suspicious
+# pause: (isteğe bağlı) bu replikten sonra ekstra bekleme, saniye
+
+title: "Dede'nin gece yarısı sohbeti 📱😂"
+description: |
+  Nine, dedeyi gece yarısı telefonla konuşurken yakalarsa...
+  #shorts #komedi #dedeveninem #animasyon
+tags: [shorts, komedi, dede, nine, animasyon, türkçe]
+privacy: private        # private | unlisted | public
+hook: "GECE YARISI... 🌙"   # ilk saniyede ekranda çıkan yazı
+
+lines:
+  - who: nine
+    mood: angry
+    text: "Hasan! Gece yarısı kiminle konuşuyorsun sen?"
+  - who: dede
+    mood: surprised
+    text: "Hanım, telefondaki kızla! Hava durumunu soruyorum."
+  - who: nine
+    mood: angry
+    text: "Kız mı?! Ver bakayım o telefonu!"
+  - who: dede
+    mood: normal
+    text: "Asistanmış bu, asistan! Torun kurdu."
+  - who: nine
+    mood: suspicious
+    text: "Asistan ha... Peki niye ona 'canım' diyorsun?"
+  - who: dede
+    mood: happy
+    text: "Kibar olalım dedim. Yapay zekâ bunlar, ileride hatırlarlar!"
+    pause: 0.4
+  - who: nine
+    mood: angry
+    text: "Bana kırk yıldır bir kere 'canım' demedin ama!"
+    pause: 0.5
+  - who: dede
+    mood: suspicious
+    text: "Siri... Karımı nasıl mutlu ederim?"
