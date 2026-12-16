@@ -1,0 +1,52 @@
+name: Ses çevir (ElevenLabs)
+
+on:
+  push:
+    paths: ["voice/jobs/*.json"]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "İş dosyası (örn. voice/jobs/bolum2-3.json)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - name: Hangi iş?
+        id: pick
+        run: |
+          if [ -n "${{ github.event.inputs.job }}" ]; then
+            list="${{ github.event.inputs.job }}"
+          else
+            list=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'voice/jobs/*.json' | tr '\n' ' ')
+          fi
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+      - name: ElevenLabs
+        if: steps.pick.outputs.list != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          for j in ${{ steps.pick.outputs.list }}; do python studio/voice.py "$j"; done
+
+      - name: Sonuçları depoya kaydet
+        if: steps.pick.outputs.list != ''
+        run: |
+          git config user.name "ses-botu"
+          git config user.email "actions@github.com"
+          git add voice/out
+          git commit -m "Ses çıktıları: ${{ steps.pick.outputs.list }}" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

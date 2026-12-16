@@ -1,0 +1,82 @@
+{
+  "name": "bolum2-3",
+  "transcribe": [
+    "voice/in/e2s1.mp3",
+    "voice/in/e2s2.mp3",
+    "voice/in/e2s3.mp3",
+    "voice/in/e2s4.mp3",
+    "voice/in/e3s2.mp3",
+    "voice/in/e3s3.mp3",
+    "voice/in/e3s4.mp3"
+  ],
+  "convert": [
+    {
+      "src": "voice/in/e2s1.mp3",
+      "voice": "dede"
+    },
+    {
+      "src": "voice/in/e2s1.mp3",
+      "voice": "nine"
+    },
+    {
+      "src": "voice/in/e2s2.mp3",
+      "voice": "dede"
+    },
+    {
+      "src": "voice/in/e2s2.mp3",
+      "voice": "nine"
+    },
+    {
+      "src": "voice/in/e2s3.mp3",
+      "voice": "dede"
+    },
+    {
+      "src": "voice/in/e2s3.mp3",
+      "voice": "nine"
+    },
+    {
+      "src": "voice/in/e2s4.mp3",
+      "voice": "dede"
+    },
+    {
+      "src": "voice/in/e2s4.mp3",
+      "voice": "nine"
+    },
+    {
+      "src": "voice/in/e3s2.mp3",
+      "voice": "dede"
+    },
+    {
+      "src": "voice/in/e3s2.mp3",
+      "voice": "nine"
+    },
+    {
+      "src": "voice/in/e3s3.mp3",
+      "voice": "dede"
+    },
+    {
+      "src": "voice/in/e3s3.mp3",
+      "voice": "nine"
+    },
+    {
+      "src": "voice/in/e3s4.mp3",
+      "voice": "dede"
+    },
+    {
+      "src": "voice/in/e3s4.mp3",
+      "voice": "nine"
+    },
+    {
+      "src": "voice/in/e3s4.mp3",
+      "voice": "ziyaretci"
+    }
+  ],
+  "voices": {
+    "dede": "mF7tIc9VLrznhGooGjaT",
+    "nine": "0aNXzQia6V96RPcM4oDs",
+    "ziyaretci": {
+      "id": "0DihkedLJYKoWg7H1u4d",
+      "owner": "ZGEDaJVpDxOgHpPzi4JoTuRxzh32"
+    }
+  }
+}
