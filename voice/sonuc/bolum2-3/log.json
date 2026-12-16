@@ -1,0 +1,27 @@
+{
+  "ok": [
+    "voice/sonuc/bolum2-3/e2s1.stt.json",
+    "voice/sonuc/bolum2-3/e2s2.stt.json",
+    "voice/sonuc/bolum2-3/e2s3.stt.json",
+    "voice/sonuc/bolum2-3/e2s4.stt.json",
+    "voice/sonuc/bolum2-3/e3s2.stt.json",
+    "voice/sonuc/bolum2-3/e3s3.stt.json",
+    "voice/sonuc/bolum2-3/e3s4.stt.json",
+    "voice/sonuc/bolum2-3/e2s1__dede.mp3",
+    "voice/sonuc/bolum2-3/e2s1__nine.mp3",
+    "voice/sonuc/bolum2-3/e2s2__dede.mp3",
+    "voice/sonuc/bolum2-3/e2s2__nine.mp3",
+    "voice/sonuc/bolum2-3/e2s3__dede.mp3",
+    "voice/sonuc/bolum2-3/e2s3__nine.mp3",
+    "voice/sonuc/bolum2-3/e2s4__dede.mp3",
+    "voice/sonuc/bolum2-3/e2s4__nine.mp3",
+    "voice/sonuc/bolum2-3/e3s2__dede.mp3",
+    "voice/sonuc/bolum2-3/e3s2__nine.mp3",
+    "voice/sonuc/bolum2-3/e3s3__dede.mp3",
+    "voice/sonuc/bolum2-3/e3s3__nine.mp3",
+    "voice/sonuc/bolum2-3/e3s4__dede.mp3",
+    "voice/sonuc/bolum2-3/e3s4__nine.mp3",
+    "voice/sonuc/bolum2-3/e3s4__ziyaretci.mp3"
+  ],
+  "errors": []
+}
