@@ -12,7 +12,7 @@ Kullanım:  python studio/voice.py voice/jobs/<iş>.json
   "voices": {"dede": "<voice_id>", "nine": "<voice_id>",
              "ziyaretci": {"id": "<voice_id>", "owner": "<public_owner_id>"}}
 }
-Çıktılar voice/out/<name>/ klasörüne yazılır.
+Çıktılar voice/sonuc/<name>/ klasörüne yazılır.
 """
 import json
 import os
@@ -77,7 +77,7 @@ def add_shared(owner, voice_id, name):
 
 def main(job_path):
     job = json.loads(Path(job_path).read_text())
-    outdir = Path("voice/out") / job["name"]
+    outdir = Path("voice/sonuc") / job["name"]
     outdir.mkdir(parents=True, exist_ok=True)
     log = {"ok": [], "errors": []}
 

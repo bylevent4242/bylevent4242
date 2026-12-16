@@ -47,6 +47,6 @@ jobs:
         run: |
           git config user.name "ses-botu"
           git config user.email "actions@github.com"
-          git add voice/out
+          git add -f voice/sonuc
           git commit -m "Ses çıktıları: ${{ steps.pick.outputs.list }}" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
