@@ -12,7 +12,7 @@ import numpy as np
 
 SR = 48000
 FPS = 24
-COLORS = {"dede": "&H4AD5FF&", "nine": "&HB18FFF&", "recep": "&HFFD79A&", "telefon": "&HE0E0E0&"}
+COLORS = {"dede": "&H4AD5FF&", "nine": "&HB18FFF&", "recep": "&HFFD79A&", "telefon": "&HE0E0E0&", "saat": "&HFFE95C&"}
 
 
 def load(f):
@@ -70,7 +70,7 @@ def main(spec, clips, outp):
     for k, c in enumerate(spec["clips"]):
         a, b = c["trim"]
         src = clips / c["file"]
-        n = int(8.05 * SR)
+        n = int(c.get("len", 8.05) * SR)
         x = clip_audio(c, src, n)[int(a * SR):int(b * SR)]
         r = int(0.03 * SR)
         x[:r] *= np.linspace(0, 1, r)

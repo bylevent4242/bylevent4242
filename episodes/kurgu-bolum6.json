@@ -1,0 +1,114 @@
+{
+ "clips": [
+  {
+   "file": "s1.mp4",
+   "trim": [
+    0.2,
+    7.5
+   ],
+   "bed": [
+    5.45,
+    5.7
+   ],
+   "lines": [
+    {
+     "who": "dede",
+     "s": 0.38,
+     "e": 2.3,
+     "text": "Bu saat doktordan akıllı!",
+     "audio": "voice/sonuc/bolum5-6/e6s1__dede.mp3"
+    },
+    {
+     "who": "saat",
+     "s": 3.62,
+     "e": 5.3,
+     "text": "Ayağa kalk! Yürü!"
+    }
+   ]
+  },
+  {
+   "file": "s2.mp4",
+   "trim": [
+    0.3,
+    6.4
+   ],
+   "bed": [
+    0.05,
+    0.48
+   ],
+   "lines": [
+    {
+     "who": "saat",
+     "s": 1.3,
+     "e": 2.9,
+     "text": "Hedefe dokuz bin adım kaldı!"
+    },
+    {
+     "who": "dede",
+     "s": 3.85,
+     "e": 5.25,
+     "text": "Merhamet et evladım!",
+     "audio": "voice/sonuc/bolum5-6/e6s2__dede.mp3"
+    }
+   ]
+  },
+  {
+   "file": "s3.mp4",
+   "trim": [
+    0.5,
+    8.0
+   ],
+   "bed": [
+    4.75,
+    5.35
+   ],
+   "lines": [
+    {
+     "who": "dede",
+     "s": 1.5,
+     "e": 4.55,
+     "text": "Fadime, bu saat beni bitirdi!",
+     "audio": "voice/sonuc/bolum5-6/e6s3__dede.mp3"
+    },
+    {
+     "who": "nine",
+     "s": 5.58,
+     "e": 7.65,
+     "text": "Bu elli yıldır tek laf etmedi.",
+     "audio": "voice/sonuc/bolum5-6/e6s3__nine.mp3"
+    }
+   ]
+  },
+  {
+   "file": "s4t.mp4",
+   "trim": [
+    0.3,
+    8.0
+   ],
+   "hold": 1.3,
+   "bed": [
+    4.95,
+    5.4
+   ],
+   "lines": [
+    {
+     "who": "saat",
+     "s": 2.62,
+     "e": 4.55,
+     "text": "Tebrikler! Hedefe ulaştın!"
+    },
+    {
+     "who": "dede",
+     "s": 6.05,
+     "e": 7.9,
+     "text": "Aferin kızım!",
+     "audio": "voice/sonuc/bolum5-6/e6s4__dede.mp3"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "dur": 2.6,
+  "text": "Senin saatin de\nemir veriyor mu?"
+ }
+}
