@@ -1,0 +1,113 @@
+{
+ "clips": [
+  {
+   "file": "s1y.mp4",
+   "len": 10,
+   "trim": [
+    1.0,
+    9.7
+   ],
+   "bed": [
+    0.1,
+    1.1
+   ],
+   "lines": [
+    {
+     "who": "dede",
+     "s": 1.4,
+     "e": 3.2,
+     "text": "Alo? Buyurun efendim!",
+     "audio": "voice/kurgu/e5s1x__dede.wav"
+    },
+    {
+     "who": "telefon",
+     "s": 3.45,
+     "e": 6.33,
+     "text": "Ben savcı! Altınları\nhemen teslim edin!",
+     "audio": "voice/kurgu/e5s1x_telefon.wav",
+     "gain": 0.85
+    },
+    {
+     "who": "dede",
+     "s": 6.54,
+     "e": 9.4,
+     "text": "Hemen efendim! Derhal efendim!",
+     "audio": "voice/kurgu/e5s1x__dede.wav"
+    }
+   ]
+  },
+  {
+   "file": "s2.mp4",
+   "trim": [
+    0.95,
+    7.0
+   ],
+   "bed": [
+    0.1,
+    1.15
+   ],
+   "lines": [
+    {
+     "who": "dede",
+     "s": 1.3,
+     "e": 3.97,
+     "text": "Kalk Fadime, devlet\naltınları istiyor!",
+     "audio": "voice/sonuc/bolum5-6/e5s2__dede.mp3"
+    },
+    {
+     "who": "nine",
+     "s": 4.86,
+     "e": 6.28,
+     "text": "Ver bakayım şu devleti.",
+     "audio": "voice/sonuc/bolum5-6/e5s2__nine.mp3"
+    }
+   ]
+  },
+  {
+   "file": "s3.mp4",
+   "trim": [
+    1.0,
+    5.6
+   ],
+   "bed": [
+    0.1,
+    1.4
+   ],
+   "lines": [
+    {
+     "who": "nine",
+     "s": 1.55,
+     "e": 4.25,
+     "text": "Savcı oğlum, kulağını iyice daya.",
+     "audio": "voice/sonuc/bolum5-6/e5s3__nine.mp3"
+    }
+   ]
+  },
+  {
+   "file": "s4.mp4",
+   "trim": [
+    0.95,
+    7.9
+   ],
+   "hold": 1.2,
+   "bed": [
+    0.1,
+    1.1
+   ],
+   "rest": 0.8,
+   "lines": [
+    {
+     "who": "nine",
+     "s": 3.65,
+     "e": 7.2,
+     "text": "Altın bende, akıl da bende.",
+     "audio": "voice/sonuc/bolum5-6/e5s4__nine.mp3"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "dur": 2.7,
+  "text": "Seni de aradılar mı?\nYorumlara yaz!"
+ }
+}
