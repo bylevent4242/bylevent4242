@@ -84,11 +84,12 @@ def main(spec, clips, outp):
         inputs += ["-i", str(src)]
         vf.append(f"[{k}:v]trim={a}:{b},setpts=PTS-STARTPTS,fps={FPS},scale=1080:1920:flags=lanczos,"
                   f"unsharp=5:5:0.4,setsar=1,tpad=stop_mode=clone:stop_duration={hold}[v{k}]")
-        for ln in c["lines"]:
+        for j, ln in enumerate(c["lines"]):
+            nxt = c["lines"][j + 1]["s"] - 0.07 if j + 1 < len(c["lines"]) else 99
             txt = ln["text"].replace("\n", "\\N")
             if ln.get("tr"):
                 txt += "\\N{\\fs66\\c&HFFFFFF&}(" + ln["tr"] + ")"
-            ev.append(f"Dialogue: 0,{ts(t0 + ln['s'] - a - 0.05)},{ts(t0 + ln['e'] - a + 0.3)},Alt,,0,0,0,,"
+            ev.append(f"Dialogue: 0,{ts(t0 + ln['s'] - a - 0.05)},{ts(t0 + min(ln['e'] + 0.3, nxt) - a)},Alt,,0,0,0,,"
                       f"{{\\c{COLORS[ln['who']]}\\fad(60,60)}}{txt}")
         t0 += b - a + hold
     e = spec["end"]
