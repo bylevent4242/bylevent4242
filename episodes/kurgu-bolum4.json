@@ -1,0 +1,133 @@
+{
+ "clips": [
+  {
+   "file": "s1.mp4",
+   "trim": [
+    0.9,
+    8.0
+   ],
+   "bed": [
+    0.15,
+    1.1
+   ],
+   "lines": [
+    {
+     "who": "dede",
+     "s": 1.32,
+     "e": 3.05,
+     "text": "Dur! Sen R misin?!",
+     "audio": "voice/sonuc/bolum4/e4s1__dede.mp3"
+    },
+    {
+     "who": "recep",
+     "s": 3.7,
+     "e": 5.9,
+     "text": "Ja, ja... Recep. Guten Abend!",
+     "audio": "voice/sonuc/bolum4/e4s1__ziyaretci.mp3",
+     "tr": "Evet, evet... İyi akşamlar!"
+    },
+    {
+     "who": "dede",
+     "s": 6.48,
+     "e": 7.65,
+     "text": "Ajan bu Fadime!",
+     "audio": "voice/sonuc/bolum4/e4s1__dede.mp3"
+    }
+   ]
+  },
+  {
+   "file": "s2.mp4",
+   "trim": [
+    0.2,
+    8.0
+   ],
+   "bed": [
+    5.5,
+    6.4
+   ],
+   "lines": [
+    {
+     "who": "nine",
+     "s": 1.4,
+     "e": 2.35,
+     "text": "Ağabeyim!",
+     "audio": "voice/sonuc/bolum4/e4s2__nine.mp3"
+    },
+    {
+     "who": "recep",
+     "s": 2.92,
+     "e": 5.1,
+     "text": "Meine Schwester! Fadime!",
+     "audio": "voice/sonuc/bolum4/e4s2__ziyaretci.mp3",
+     "tr": "Kız kardeşim!"
+    },
+    {
+     "who": "dede",
+     "s": 6.86,
+     "e": 7.55,
+     "text": "Ağabeyi mi?!",
+     "audio": "voice/sonuc/bolum4/e4s2__dede.mp3"
+    }
+   ]
+  },
+  {
+   "file": "s3.mp4",
+   "trim": [
+    0.7,
+    7.6
+   ],
+   "bed": [
+    0.1,
+    1.4
+   ],
+   "lines": [
+    {
+     "who": "recep",
+     "s": 1.7,
+     "e": 3.55,
+     "text": "Elli yıl her hafta yazdım...",
+     "audio": "voice/sonuc/bolum4/e4s3__ziyaretci.mp3"
+    },
+    {
+     "who": "recep",
+     "s": 4.4,
+     "e": 5.2,
+     "text": "Gönderemedim.",
+     "audio": "voice/sonuc/bolum4/e4s3__ziyaretci.mp3"
+    }
+   ]
+  },
+  {
+   "file": "s4.mp4",
+   "trim": [
+    0.0,
+    8.0
+   ],
+   "hold": 1.4,
+   "bed": [
+    6.2,
+    7.9
+   ],
+   "lines": [
+    {
+     "who": "dede",
+     "s": 0.35,
+     "e": 2.25,
+     "text": "Hoş geldin kayınço... Danke!",
+     "audio": "voice/sonuc/bolum4/e4s4__dede.mp3"
+    },
+    {
+     "who": "recep",
+     "s": 3.75,
+     "e": 5.8,
+     "text": "Sandığın dibindeki anahtar duruyor mu?",
+     "audio": "voice/sonuc/bolum4/e4s4__ziyaretci.mp3"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "dur": 3.0,
+  "text": "Nine anahtarı hep biliyormuş...\nNeyi açıyor? Yorumlara yaz!"
+ }
+}
