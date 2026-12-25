@@ -1,0 +1,4 @@
+{"name":"bolum4",
+"transcribe":["voice/in/e4s1.mp3","voice/in/e4s2.mp3","voice/in/e4s3.mp3","voice/in/e4s4.mp3"],
+"convert":[{"src":"voice/in/e4s1.mp3","voice":"dede"},{"src":"voice/in/e4s1.mp3","voice":"ziyaretci"},{"src":"voice/in/e4s2.mp3","voice":"nine"},{"src":"voice/in/e4s2.mp3","voice":"ziyaretci"},{"src":"voice/in/e4s2.mp3","voice":"dede"},{"src":"voice/in/e4s3.mp3","voice":"ziyaretci"},{"src":"voice/in/e4s4.mp3","voice":"dede"},{"src":"voice/in/e4s4.mp3","voice":"ziyaretci"}],
+"voices":{"dede":"mF7tIc9VLrznhGooGjaT","nine":"0aNXzQia6V96RPcM4oDs","ziyaretci":{"id":"0DihkedLJYKoWg7H1u4d","owner":"ZGEDaJVpDxOgHpPzi4JoTuRxzh32"}}}
