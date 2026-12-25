@@ -1,0 +1,23 @@
+{
+  "ok": [
+    "voice/sonuc/bolum5-6/e5s1.stt.json",
+    "voice/sonuc/bolum5-6/e5s2.stt.json",
+    "voice/sonuc/bolum5-6/e5s3.stt.json",
+    "voice/sonuc/bolum5-6/e5s4.stt.json",
+    "voice/sonuc/bolum5-6/e6s1.stt.json",
+    "voice/sonuc/bolum5-6/e6s2.stt.json",
+    "voice/sonuc/bolum5-6/e6s3.stt.json",
+    "voice/sonuc/bolum5-6/e6s4.stt.json",
+    "voice/sonuc/bolum5-6/e5s1__dede.mp3",
+    "voice/sonuc/bolum5-6/e5s2__dede.mp3",
+    "voice/sonuc/bolum5-6/e5s2__nine.mp3",
+    "voice/sonuc/bolum5-6/e5s3__nine.mp3",
+    "voice/sonuc/bolum5-6/e5s4__nine.mp3",
+    "voice/sonuc/bolum5-6/e6s1__dede.mp3",
+    "voice/sonuc/bolum5-6/e6s2__dede.mp3",
+    "voice/sonuc/bolum5-6/e6s3__dede.mp3",
+    "voice/sonuc/bolum5-6/e6s3__nine.mp3",
+    "voice/sonuc/bolum5-6/e6s4__dede.mp3"
+  ],
+  "errors": []
+}
