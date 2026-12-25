@@ -1,0 +1,59 @@
+{
+ "name": "bolum5-6",
+ "transcribe": [
+  "voice/in/e5s1.mp3",
+  "voice/in/e5s2.mp3",
+  "voice/in/e5s3.mp3",
+  "voice/in/e5s4.mp3",
+  "voice/in/e6s1.mp3",
+  "voice/in/e6s2.mp3",
+  "voice/in/e6s3.mp3",
+  "voice/in/e6s4.mp3"
+ ],
+ "convert": [
+  {
+   "src": "voice/in/e5s1.mp3",
+   "voice": "dede"
+  },
+  {
+   "src": "voice/in/e5s2.mp3",
+   "voice": "dede"
+  },
+  {
+   "src": "voice/in/e5s2.mp3",
+   "voice": "nine"
+  },
+  {
+   "src": "voice/in/e5s3.mp3",
+   "voice": "nine"
+  },
+  {
+   "src": "voice/in/e5s4.mp3",
+   "voice": "nine"
+  },
+  {
+   "src": "voice/in/e6s1.mp3",
+   "voice": "dede"
+  },
+  {
+   "src": "voice/in/e6s2.mp3",
+   "voice": "dede"
+  },
+  {
+   "src": "voice/in/e6s3.mp3",
+   "voice": "dede"
+  },
+  {
+   "src": "voice/in/e6s3.mp3",
+   "voice": "nine"
+  },
+  {
+   "src": "voice/in/e6s4.mp3",
+   "voice": "dede"
+  }
+ ],
+ "voices": {
+  "dede": "mF7tIc9VLrznhGooGjaT",
+  "nine": "0aNXzQia6V96RPcM4oDs"
+ }
+}

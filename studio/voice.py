@@ -70,6 +70,13 @@ def convert(src, voice_id, out):
                           data, ct, accept="audio/mpeg"))
 
 
+def speak(text, voice_id, out):
+    body = json.dumps({"text": text, "model_id": "eleven_multilingual_v2",
+                       "voice_settings": {"stability": 0.35, "similarity_boost": 0.75, "style": 0.6}}).encode()
+    out.write_bytes(_post(f"{API}/text-to-speech/{voice_id}?output_format=mp3_44100_128",
+                          body, "application/json", accept="audio/mpeg"))
+
+
 def add_shared(owner, voice_id, name):
     body = json.dumps({"new_name": name}).encode()
     _post(f"{API}/voices/add/{owner}/{voice_id}", body, "application/json")
@@ -110,6 +117,16 @@ def main(job_path):
             print("çevrildi:", out.name)
         except Exception as e:  # noqa: BLE001
             log["errors"].append({"step": "convert", **item, "error": str(e)})
+            print("HATA", item, e)
+
+    for item in job.get("speak", []):  # metinden ses: {"out": "savci", "voice": "...", "text": "..."}
+        v = voices[item["voice"]]
+        out = outdir / f'{item["out"]}.mp3'
+        try:
+            speak(item["text"], v["id"] if isinstance(v, dict) else v, out)
+            log["ok"].append(str(out))
+        except Exception as e:  # noqa: BLE001
+            log["errors"].append({"step": "speak", **item, "error": str(e)})
             print("HATA", item, e)
 
     (outdir / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=2))
