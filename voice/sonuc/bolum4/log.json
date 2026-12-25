@@ -1,0 +1,17 @@
+{
+  "ok": [
+    "voice/sonuc/bolum4/e4s1.stt.json",
+    "voice/sonuc/bolum4/e4s2.stt.json",
+    "voice/sonuc/bolum4/e4s3.stt.json",
+    "voice/sonuc/bolum4/e4s4.stt.json",
+    "voice/sonuc/bolum4/e4s1__dede.mp3",
+    "voice/sonuc/bolum4/e4s1__ziyaretci.mp3",
+    "voice/sonuc/bolum4/e4s2__nine.mp3",
+    "voice/sonuc/bolum4/e4s2__ziyaretci.mp3",
+    "voice/sonuc/bolum4/e4s2__dede.mp3",
+    "voice/sonuc/bolum4/e4s3__ziyaretci.mp3",
+    "voice/sonuc/bolum4/e4s4__dede.mp3",
+    "voice/sonuc/bolum4/e4s4__ziyaretci.mp3"
+  ],
+  "errors": []
+}
