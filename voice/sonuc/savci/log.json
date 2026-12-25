@@ -1,0 +1,19 @@
+{
+  "ok": [],
+  "errors": [
+    {
+      "step": "speak",
+      "out": "savci1",
+      "voice": "savci",
+      "text": "Ben savcı! Altınları hemen teslim edin!",
+      "error": "HTTP 401: {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission text_to_speech to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"251ad5ceec71d09d9766d59fa56b656f\"}}"
+    },
+    {
+      "step": "speak",
+      "out": "savci2",
+      "voice": "savci",
+      "text": "BEN SAVCI! Altınları, hemen, teslim edin!",
+      "error": "HTTP 401: {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission text_to_speech to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"c21ca64617fdff5729ba4fc90e7c3ee6\"}}"
+    }
+  ]
+}
